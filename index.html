@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profil Fahmi</title>
+<meta name="claude:search" content="Web profil pribadi Fahmi bergaya liquid glass ala Gen Z. Berisi perkenalan, proyek bot WhatsApp, dan gelembung kaca yang bisa digeser.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dfe6ff;--ink:#17123a;--a:#ff7ac6;--b:#6ee7ff;--c:#a78bfa;--glass:rgba(255,255,255,.32);--edge:rgba(255,255,255,.75);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#120d2b;--ink:#f3f0ff;--a:#c0267f;--b:#0e7f9c;--c:#5b3fc4;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.25)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120d2b;--ink:#f3f0ff;--a:#c0267f;--b:#0e7f9c;--c:#5b3fc4;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.25)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}
+.blob{position:fixed;width:75vmax;height:75vmax;border-radius:50%;filter:blur(50px);z-index:-1;animation:gerak 14s ease-in-out infinite alternate}
+.blob:nth-child(1){background:var(--a);top:-30vmax;left:-25vmax}
+.blob:nth-child(2){background:var(--b);bottom:-35vmax;right:-30vmax;animation-delay:-5s}
+.blob:nth-child(3){background:var(--c);top:30%;left:35%;width:45vmax;height:45vmax;animation-delay:-9s}
+@keyframes gerak{to{transform:translate(12vmax,8vmax) scale(1.15)}}
+main{max-width:520px;margin:auto;padding:24px 18px 48px;display:grid;gap:18px}
+header{position:relative;height:68vh;min-height:380px;display:grid;place-content:center;text-align:center}
+h1{font:800 clamp(56px,21vw,112px)/1 Unbounded,system-ui,sans-serif;letter-spacing:-.04em}
+.lensa{position:absolute;width:150px;height:150px;left:calc(50% - 20px);top:calc(50% - 130px);border-radius:50%;touch-action:none;cursor:grab;background:rgba(255,255,255,.08);backdrop-filter:blur(2px) saturate(2.2) hue-rotate(35deg);-webkit-backdrop-filter:blur(2px) saturate(2.2) hue-rotate(35deg);border:1px solid var(--edge);box-shadow:inset 8px 10px 22px rgba(255,255,255,.55),inset -10px -12px 26px rgba(120,90,255,.35),0 18px 40px rgba(30,10,90,.22)}
+.kaca{padding:22px;border-radius:32px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);border:1px solid var(--edge);box-shadow:inset 0 1px 14px rgba(255,255,255,.3),0 14px 34px rgba(30,10,90,.16)}
+h2{font:700 20px/1.3 'Plus Jakarta Sans',sans-serif;margin-bottom:6px}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pil span{padding:6px 14px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);font-size:14px}
+@media(prefers-reduced-motion:reduce){.blob{animation:none}}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="blob"></div><div class="blob"></div>
+<main>
+<header>
+<h1>Fahmi</h1>
+<p><b>Fahmi Nurullah</b><br>ngoding dari HP, pelan-pelan tapi jalan ✨</p>
+<div class="lensa" id="lensa" aria-hidden="true"></div>
+</header>
+<section class="kaca">
+<h2>halo, ini aku</h2>
+<p>aku Fahmi Nurullah, anak SMA dari keluarga sederhana, alumni Ponpes Al-Furqan Gresik. aku suka ngulik teknologi dan bikin aplikasi sendiri.</p>
+<div class="pil"><span>ngoding</span><span>Termux</span><span>ngulik AI</span></div>
+</section>
+<section class="kaca">
+<h2>bot WhatsApp</h2>
+<p>bot yang bantu bales chat pas aku lagi sibuk. bisa ngerti voice note dan foto, sama bikin stiker dari tulisan.</p>
+<div class="pil"><span>Node.js</span><span>Baileys</span><span>Gemini</span></div>
+</section>
+<section class="kaca">
+<h2>bot gelembung mengambang</h2>
+<p>pencet 2 kali, AI-nya langsung jawab apa yang ada di layar.</p>
+</section>
+<section class="kaca">
+<h2>aplikasi lain buatanku</h2>
+<div class="pil"><span>🎂 ulang tahun</span><span>💰 Save Money</span><span>💳 pendeteksi kartu NFC</span></div>
+</section>
+<section class="kaca">
+<h2>selanjutnya</h2>
+<p>masih belajar. tunggu proyek berikutnya ya 👀</p>
+<div class="pil"><a href="https://www.tiktok.com/@tapedeck" target="_blank" rel="noopener" style="padding:12px 22px;border-radius:99px;border:1px solid var(--edge);background:var(--glass);color:inherit;font-weight:700;text-decoration:none">TikTok: TAPEDECK</a></div>
+</section>
+</main>
+<script>
+const l=document.getElementById('lensa');let x=0,y=0,sx,sy,tarik=false;
+l.onpointerdown=e=>{tarik=true;sx=e.clientX-x;sy=e.clientY-y;l.setPointerCapture(e.pointerId)};
+l.onpointermove=e=>{if(!tarik)return;x=e.clientX-sx;y=e.clientY-sy;l.style.transform=`translate(${x}px,${y}px)`};
+l.onpointerup=l.onpointercancel=()=>tarik=false;
+</script>
+</body>
+</html>
